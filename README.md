@@ -52,7 +52,6 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python fetch_data.py               # download the data
-python load_data.py                # load it into the database
 streamlit run main.py
 ```
 
@@ -60,15 +59,15 @@ streamlit run main.py
 
 API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
-GET a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secrers,toml` and add:
+GET a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secretrs,toml` and add:
 ```toml
-API_KEY = "your-key-here"
+AI_API_KEY = "your-key-here"
 ```
 Never commit this file
 
 ## Run the tests
 ```bash
-python -m pystest
+python -m pytest
 ```
 
 ## Usage
