@@ -5,7 +5,7 @@ pages/2_Dashboard.py - Week 11: numbers and charts about the data.
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import get_all_records
+from app_model.records import ensure_records, get_all_records
 from app_model.session import require_login
 
 st.set_page_config(page_title="Dashboard", layout="wide")
@@ -13,6 +13,7 @@ require_login()
 
 st.title("Dashboard")
 conn = connect_database()
+ensure_records(conn)
 df = get_all_records(conn)
 conn.close()
 

@@ -7,8 +7,10 @@ Each row can be found by its row_id (SQLite's built-in rowid).
 
 
 import pandas as pd
+from pathlib import Path 
 
 TABLE = "records"
+CSV_PATH= Path(__file__).parent.parent / "DATA" / "raw.csv"
 
 
 def load_csv(conn, csv_path):
@@ -75,3 +77,10 @@ def delete_record(conn, row_id):
     cur.execute(f"DELETE FROM {TABLE} WHERE rowid = ?", (row_id,))
     conn.commit()
     return cur.rowcount
+
+def ensure_records(conn, csv_path=CSV_PATH):
+    """If the records table is missing, build it from the CSV."""
+    cur = conn.cursor()
+    cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (TABLE,))
+    if cur.fetchone() is None and csv_path.exists():
+        load_csv(conn, csv_path)

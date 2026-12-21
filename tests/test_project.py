@@ -8,7 +8,7 @@ import pandas as pd
 
 from app_model.ai import ask_ai, build_data_summary
 from app_model.db import connect_database
-from app_model.records import add_record, count_records, delete_record, get_all_records, search_records, update_record
+from app_model.records import add_record, count_records, delete_record, ensure_records, get_all_records, search_records, update_record
 from app_model.schema import create_user_table
 from app_model.users import get_user, login_user, register_user
 
@@ -114,3 +114,18 @@ def test_ask_ai_sends_the_question_and_returns_the_answer():
 
 def test_ask_ai_without_a_key_does_not_crash():
     assert "No API key" in ask_ai("hi", pd.DataFrame({"x": [1]}))
+
+
+
+def test_missing_records_table_is_built_from_csv(tmp_path):
+    conn = make_db(tmp_path)
+    csv = tmp_path / "raw.csv"
+    csv.write_text("name,score\na,1\nb,2\n")
+    ensure_records(conn,csv)
+    assert count_records(conn) == 2
+
+def test_existing_records_table_is_not_overwritten(tmp_path):
+    conn = make_records(tmp_path)       # a record table already exists: 2 rows
+    add_record(conn, {"name": "c", "score": 3.0})   # a user add a row: 3 rows
+    ensure_records(conn)                            # should see the table and do nothing
+    assert count_records(conn) == 3                 # still 3, so the edit survived
