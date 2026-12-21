@@ -2,7 +2,7 @@
 
 # COVID-19 Data App
 
-**Explore, charts and manage COVID-19 statistics for 231 countries.**
+**Explore, chart and manage COVID-19 statistics for 231 countries.**
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
@@ -16,18 +16,18 @@
 ---
 
 ## About
-A streamlit web app where a user register, logs in, then explores a table of COVID-19 statistices, charts it, and add, edits or deletes rows. It is built for the CST1510 coursework.
-**Data:** the country list from the the open [disease.sh API](https://disease.sh/v3/covid-19/countries), saved as `DATA/raw.csv`.
+A streamlit web app where a user registers, logs in, then explores a table of COVID-19 statistics, charts it, and add, edits or deletes rows. It is built for the CST1510 coursework.
+**Data:** the country list from the open [disease.sh API](https://disease.sh/v3/covid-19/countries), saved as `DATA/raw.csv`.
 
 
 ## Features
 
-- **Register and log in** – (password hased with bcrypt)
+- **Register and log in** – (password hashed with bcrypt)
 - **SQLite database** – full CRUD using parameterised queries
 - **Data page** page: – view, search sort
 - **Dashboard** page: - metrics and charts
-_ **Manage** page: add, edit and delete rows
-- **AI chat page** – ask questions about the data using *(Groq AI service)*
+- **Manage** page: add, edit and delete rows
+- **Ask AI page** – ask questions about the data using *(Groq AI service)*
 
 
 ## Tech Stack
@@ -59,7 +59,7 @@ streamlit run main.py
 
 API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
-GET a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secretrs,toml` and add:
+GET a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secretrs.toml` and add:
 ```toml
 AI_API_KEY = "your-key-here"
 ```
@@ -106,5 +106,5 @@ Built for **CST1510**, Middlesex University.
 
 - **Data:** *disease.sh*
 - **Libraries:** Streamlit, pandas, requests,bcrypt
-- **Generative AI:** *Cluade was used for debugging Missing table on a fresh install. I typed the code and tested everything myself and i can explain it *
+- **Generative AI:** *Claude was used for debugging Missing table on a fresh install. I typed the code and tested everything myself and i can explain it *
 
