@@ -129,3 +129,18 @@ def test_existing_records_table_is_not_overwritten(tmp_path):
     add_record(conn, {"name": "c", "score": 3.0})   # a user add a row: 3 rows
     ensure_records(conn)                            # should see the table and do nothing
     assert count_records(conn) == 3                 # still 3, so the edit survived
+
+
+def test_too_long_password_is_refused(tmp_path):
+    conn = make_db(tmp_path)
+    assert register_user(conn,"anna", "a" * 73) [0] is False
+
+def test_login_with_too_long_password_does_not_crash(tmp_path):
+    conn = make_db(tmp_path)
+    register_user(conn, "anna", "longenough1")
+    assert login_user(conn, "anna", "a" * 73) [0] is False
+
+
+def test_password_of_exactly_72_bytes_is_accepted(tmp_path):
+    conn = make_db(tmp_path)
+    assert register_user(conn, "anna", "a" * 72) [0] is True
