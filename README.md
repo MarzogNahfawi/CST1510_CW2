@@ -75,9 +75,9 @@ python -m pytest
 1. **Register** a new account and **log in**.
 2. Open the **Data** page to explore, filter and chart the data.
 3. Add, edit or delete records.
-4. Open the **Chat AI** page to ask questions about the data.
+4. Open the **Ask AI** page to ask questions about the data.
 
-<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Ask AI page" width="400">
 
 ## Project Structure
 
