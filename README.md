@@ -59,7 +59,7 @@ streamlit run main.py
 
 API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
-GET a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secretrs.toml` and add:
+Get a free key at [console.groq.com](https://console.groq.com) Create `.streamlit/secrets.toml` and add:
 ```toml
 AI_API_KEY = "your-key-here"
 ```
