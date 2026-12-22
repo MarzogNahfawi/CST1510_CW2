@@ -10,7 +10,7 @@ from app_model.ai import ask_ai, build_data_summary
 from app_model.db import connect_database
 from app_model.records import add_record, count_records, delete_record, ensure_records, get_all_records, search_records, update_record
 from app_model.schema import create_user_table
-from app_model.users import get_user, login_user, register_user
+from app_model.users import UserManager
 
 
 def make_db(tmp_path):
@@ -30,26 +30,26 @@ def make_records(tmp_path):
 
 def test_register_then_login(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "longenough1")[0] is True
-    assert login_user(conn, "anna", "longenough1")[0] is True
+    assert UserManager(conn).register( "anna", "longenough1")[0] is True
+    assert UserManager(conn).login( "anna", "longenough1")[0] is True
 
 
 def test_wrong_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert login_user(conn, "anna", "not-the-password")[0] is False
+    UserManager(conn).register( "anna", "longenough1")
+    assert UserManager(conn).login( "anna", "not-the-password")[0] is False
 
 
 def test_duplicate_username_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert register_user(conn, "ANNA", "longenough1")[0] is False
+    UserManager(conn).register( "anna", "longenough1")
+    assert UserManager(conn).register( "ANNA", "longenough1")[0] is False
 
 
 def test_password_is_not_stored_as_plain_text(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert "longenough1" not in get_user(conn, "anna")[2]
+    UserManager(conn).register( "anna", "longenough1")
+    assert "longenough1" not in UserManager(conn).get( "anna")[2]
 
 
 # ---- data ----------------------------------------------------------------------
@@ -133,14 +133,14 @@ def test_existing_records_table_is_not_overwritten(tmp_path):
 
 def test_too_long_password_is_refused(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn,"anna", "a" * 73) [0] is False
+    assert UserManager(conn).register("anna", "a" * 73) [0] is False
 
 def test_login_with_too_long_password_does_not_crash(tmp_path):
     conn = make_db(tmp_path)
-    register_user(conn, "anna", "longenough1")
-    assert login_user(conn, "anna", "a" * 73) [0] is False
+    UserManager(conn).register( "anna", "longenough1")
+    assert UserManager(conn).login( "anna", "a" * 73) [0] is False
 
 
 def test_password_of_exactly_72_bytes_is_accepted(tmp_path):
     conn = make_db(tmp_path)
-    assert register_user(conn, "anna", "a" * 72) [0] is True
+    assert UserManager(conn).register( "anna", "a" * 72) [0] is True
