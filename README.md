@@ -106,5 +106,5 @@ Built for **CST1510**, Middlesex University.
 
 - **Data:** *disease.sh*
 - **Libraries:** Streamlit, pandas, requests,bcrypt
-- **Generative AI:** *Claude was used for debugging Missing table on a fresh install. I typed the code and tested everything myself and i can explain it *
+- **Generative AI:** *Claude was used for debugging Missing table on a fresh install and classes. I typed the code and tested everything myself and i can explain it *
 
