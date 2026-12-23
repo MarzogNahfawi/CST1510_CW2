@@ -94,7 +94,7 @@ python -m pytest
 
 - Passwords **bcrypt** hash with a salt; plain-text passwords are never stored.
 - All SQL uses **parameterised queries** to prevent SQL injection.
-- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
+- API keys are kept in `.streamlit/secrets.toml`. which is listed in `.gitignore`.
 
 
 ## Author
@@ -106,5 +106,5 @@ Built for **CST1510**, Middlesex University.
 
 - **Data:** *disease.sh*
 - **Libraries:** Streamlit, pandas, requests,bcrypt
-- **Generative AI:** *Claude was used for debugging Missing table on a fresh install and classes. I typed the code and tested everything myself and i can explain it *
+- **Generative AI:**Claude was used for debugging Missing table on a fresh install, classes, grammar and spelling for the report . I typed the code and tested everything myself and i can explain it** 
 

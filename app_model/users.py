@@ -2,7 +2,7 @@
 users.py - Week 10: everything about users, now stored in the database.
 
 generate_hash and is_valid_hash are the Week 9 functions, unchanged.
-register_user and login_user keep the same shape: they return (True or False, message).
+UserManager keep the same shape: they return (True or False, message).
 """
 
 
@@ -65,12 +65,12 @@ def migrate_users_file(conn, path):
 
 
 class UserManager:
-    """All users actions ONE database cinnection, which the object remembers."""
+    """All users actions ONE database connection, which the object remembers."""
     def __init__(self, conn):
         self.conn = conn
 
     def add(self, username, password_hash, role="user"):
-        """INSERT one user. Raises sqlite3.IntegrityError id the username is taken."""
+        """INSERT one user. Raises sqlite3.IntegrityError if the username is taken."""
         cur= self.conn.cursor()
         cur.execute(
             "INSERT INTO users(username, password_hash, role) VALUES (?,?,?)",
@@ -100,7 +100,7 @@ class UserManager:
         return True, "Registered. You can log in now."
 
     def login(self, username, password):
-        """Chech a username and password. Returns (True or False, a message)."""
+        """Check a username and password. Returns (True or False, a message)."""
         if len(password.encode("utf-8")) > MAX_PASSWORD_BYTES:
             return False, "Wrong username or password."
         user = self.get(username.strip())
