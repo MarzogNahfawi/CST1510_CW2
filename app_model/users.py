@@ -79,7 +79,7 @@ class UserManager:
         self.conn.commit()
 
     def get(self,username):
-        """SELECT one user: (id, username, password, password_hash, role), or None"""
+        """SELECT one user: (id, username, password_hash, role), or None"""
         cur = self.conn.cursor()
         cur.execute("SELECT * FROM users WHERE username = ?", (username,))
         return cur.fetchone()
